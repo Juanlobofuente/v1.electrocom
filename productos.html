@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Electrocom | Productos Industriales</title>
+
+<style>
+
+:root{
+
+--bg:#ffffff;
+--dark:#0f172a;
+--muted:#64748b;
+--light:#f1f5f9;
+--accent:#2563eb;
+--border:#e2e8f0;
+
+}
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+
+}
+
+body{
+
+background:var(--bg);
+color:var(--dark);
+line-height:1.6;
+
+}
+
+.container{
+
+max-width:1140px;
+margin:auto;
+padding:0 20px;
+
+}
+
+/* HEADER */
+
+header{
+  position:sticky;
+  top:0;
+  background:white;
+  border-bottom:1px solid var(--border);
+  z-index:10;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+}
+
+.logo a{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+}
+
+.logo img{
+  max-height:70px;
+  width:auto;
+  display:block;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--dark);
+  font-size:14px;
+}
+
+.hamburger{
+  display:none;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  width:44px;
+  height:44px;
+  padding:0;
+  align-items:center;
+  justify-content:center;
+}
+
+.hamburger span{
+  display:block;
+  width:22px;
+  height:2px;
+  background:var(--dark);
+  border-radius:999px;
+  position:relative;
+  transition:transform .3s ease, opacity .3s ease;
+}
+
+.hamburger span::before,
+.hamburger span::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:2px;
+  background:var(--dark);
+  border-radius:999px;
+  left:0;
+  transition:transform .3s ease;
+}
+
+.hamburger span::before{
+  top:-7px;
+}
+
+.hamburger span::after{
+  top:7px;
+}
+
+.hamburger.active span{
+  transform:rotate(45deg);
+}
+
+.hamburger.active span::before{
+  transform:rotate(90deg) translateX(-7px);
+}
+
+.hamburger.active span::after{
+  transform:rotate(90deg) translateX(7px);
+}
+
+.mobile-nav{
+  display:none;
+  position:absolute;
+  inset:100% 0 0;
+  background:white;
+  border-top:1px solid var(--border);
+  box-shadow:0 15px 30px rgba(15,23,42,.12);
+  z-index:9;
+}
+
+.mobile-nav.open{
+  display:block;
+}
+
+.mobile-nav-links{
+  display:flex;
+  flex-direction:column;
+}
+
+.mobile-nav-links a{
+  display:block;
+  padding:16px 20px;
+  color:var(--dark);
+  text-decoration:none;
+  border-bottom:1px solid var(--border);
+  background:white;
+}
+
+.mobile-nav-links a:last-child{
+  border-bottom:none;
+}
+
+/* HERO */
+
+.hero{
+
+background:#0f172a;
+color:white;
+padding:90px 0;
+text-align:center;
+
+}
+
+.hero h1{
+
+font-size:50px;
+margin-bottom:20px;
+
+}
+
+.hero p{
+
+max-width:720px;
+margin:auto;
+color:#dbe4f0;
+font-size:18px;
+
+}
+
+.btn{
+
+display:inline-block;
+margin-top:35px;
+padding:14px 26px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+
+}
+
+/* SECTIONS */
+
+section{
+
+padding:80px 0;
+
+}
+
+.section-title{
+
+font-size:34px;
+text-align:center;
+margin-bottom:20px;
+
+}
+
+.section-text{
+
+max-width:800px;
+margin:auto;
+text-align:center;
+color:var(--muted);
+margin-bottom:50px;
+
+}
+
+/* GRID */
+
+.grid{
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+
+}
+
+.card{
+
+background:white;
+border:1px solid var(--border);
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+.card img{
+
+width:100%;
+height:220px;
+object-fit:cover;
+
+}
+
+.card-content{
+
+padding:22px;
+
+}
+
+.card h3{
+
+margin-bottom:12px;
+
+}
+
+.card p{
+
+color:var(--muted);
+font-size:15px;
+
+}
+
+.features{
+
+margin-top:15px;
+padding-left:18px;
+color:var(--muted);
+
+}
+
+.features li{
+
+margin-bottom:6px;
+
+}
+
+/* CATEGORY */
+
+.category{
+
+margin-bottom:80px;
+
+}
+
+.category h2{
+
+font-size:30px;
+margin-bottom:12px;
+
+}
+
+.category-intro{
+
+margin-bottom:30px;
+color:var(--muted);
+
+}
+
+/* FOOTER */
+footer{
+  background-color:#d2d2d2;
+  padding:12px 20px 12px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:14px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr 1fr;
+  align-items:start;
+  width:100%;
+  gap:24px;
+}
+
+.footer-brand{
+  justify-self:start;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+}
+
+.footer-sitemap{
+  justify-self:center;
+  text-align:left;
+}
+
+.footer-contact{
+  justify-self:end;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.footer-contact-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.footer-contact-item img{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+}
+
+.footer-grid p,
+.footer-grid a{
+  color:var(--muted);
+  text-decoration:none;
+}
+
+footer p{
+  margin-top:8px;
+}
+
+.footer-bottom{
+  display:flex;
+  justify-content:left;
+  gap:20px;
+  padding-top:12px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.hero h1{
+
+font-size:36px;
+
+}
+
+.nav-links{
+
+display:none;
+
+}
+
+.container.nav{
+    position:relative;
+}
+
+.hamburger{
+    display:flex;
+}
+
+.footer-grid{
+    grid-template-columns:1fr;
+    justify-items:center;
+    gap:12px;
+}
+
+.footer-brand,
+.footer-sitemap,
+.footer-contact{
+    justify-self:center;
+    text-align:center;
+    align-items:center;
+}
+
+.footer-contact-item{
+    justify-content:center;
+}
+
+.footer-bottom{
+    flex-direction:column;
+    text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <a href="index.html">
+        <img src="logo/logo_notext.png" alt="Electrocom logo" />
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <button class="hamburger" aria-label="Abrir menú" type="button">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>Productos para Automatización Industrial</h1>
+
+<p>
+
+Distribuimos e integramos equipos industriales de alto desempeño para automatización,
+control de procesos, pesaje e instrumentación.
+
+</p>
+
+<a href="contacto.html" class="btn">
+
+Solicitar Información
+
+</a>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+
+Equipos para Procesos Industriales
+
+</h2>
+
+<p class="section-text">
+
+Seleccionamos productos de fabricantes reconocidos para garantizar
+confiabilidad, precisión y disponibilidad de soporte técnico.
+Nuestros ingenieros le ayudan a elegir la mejor solución para su aplicación.
+
+</p>
+
+<!-- ========================== -->
+
+<div class="category">
+
+<h2>
+
+Sistemas de Pesaje Industrial
+
+</h2>
+
+<p class="category-intro">
+
+Equipos de alta precisión para dosificación, formulación y control de producción.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="images/load-cell.jpg">
+
+<div class="card-content">
+
+<h3>Celdas de Carga</h3>
+
+<p>
+
+Sensores industriales para medición precisa de peso.
+
+</p>
+
+<ul class="features">
+
+<li>Alta precisión</li>
+
+<li>Ambientes industriales</li>
+
+<li>Larga vida útil</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/indicator.jpg">
+
+<div class="card-content">
+
+<h3>Indicadores de Peso</h3>
+
+<p>
+
+Visualización y procesamiento de señales de pesaje.
+
+</p>
+
+<ul class="features">
+
+<li>Interfaces industriales</li>
+
+<li>Comunicación PLC</li>
+
+<li>Alta confiabilidad</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/weigh-module.jpg">
+
+<div class="card-content">
+
+<h3>Módulos de Pesaje</h3>
+
+<p>
+
+Integración directa con sistemas automatizados.
+
+</p>
+
+<ul class="features">
+
+<li>Diseño compacto</li>
+
+<li>Precisión industrial</li>
+
+<li>Integración sencilla</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================== -->
+
+<div class="category">
+
+<h2>
+
+Automatización Industrial
+
+</h2>
+
+<p class="category-intro">
+
+Equipos para el control inteligente de maquinaria y procesos.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="images/plc.jpg">
+
+<div class="card-content">
+
+<h3>PLC</h3>
+
+<p>
+
+Controladores programables para procesos industriales.
+
+</p>
+
+<ul class="features">
+
+<li>Alta velocidad</li>
+
+<li>Escalables</li>
+
+<li>Conectividad industrial</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/hmi.jpg">
+
+<div class="card-content">
+
+<h3>Pantallas HMI</h3>
+
+<p>
+
+Interfaces gráficas para supervisión y operación.
+
+</p>
+
+<ul class="features">
+
+<li>Operación intuitiva</li>
+
+<li>Visualización completa</li>
+
+<li>Diagnóstico rápido</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/vfd.jpg">
+
+<div class="card-content">
+
+<h3>Variadores de Frecuencia</h3>
+
+<p>
+
+Control eficiente para motores industriales.
+
+</p>
+
+<ul class="features">
+
+<li>Ahorro energético</li>
+
+<li>Control preciso</li>
+
+<li>Mayor vida útil</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ========================== -->
+
+<div class="category">
+
+<h2>
+
+Instrumentación Industrial
+
+</h2>
+
+<p class="category-intro">
+
+Equipos para medición, monitoreo y adquisición de datos en procesos industriales.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="images/sensors.jpg" alt="Sensores Industriales">
+
+<div class="card-content">
+
+<h3>Sensores Industriales</h3>
+
+<p>
+
+Sensores para detección, posición, proximidad, temperatura y presión.
+
+</p>
+
+<ul class="features">
+
+<li>Alta precisión</li>
+
+<li>Larga duración</li>
+
+<li>Uso industrial</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/transmitters.jpg" alt="Transmisores">
+
+<div class="card-content">
+
+<h3>Transmisores</h3>
+
+<p>
+
+Equipos para adquisición y transmisión confiable de señales industriales.
+
+</p>
+
+<ul class="features">
+
+<li>Señal estable</li>
+
+<li>Comunicación industrial</li>
+
+<li>Fácil integración</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/flowmeter.jpg" alt="Medidores de Flujo">
+
+<div class="card-content">
+
+<h3>Medidores de Flujo</h3>
+
+<p>
+
+Monitoreo preciso del flujo de líquidos y gases.
+
+</p>
+
+<ul class="features">
+
+<li>Alta confiabilidad</li>
+
+<li>Medición continua</li>
+
+<li>Bajo mantenimiento</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================== -->
+
+<div class="category">
+
+<h2>
+
+Software Industrial
+
+</h2>
+
+<p class="category-intro">
+
+Soluciones para supervisión, monitoreo y control inteligente de procesos.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="images/scada.jpg" alt="SCADA">
+
+<div class="card-content">
+
+<h3>Sistemas SCADA</h3>
+
+<p>
+
+Supervisión y control centralizado de procesos industriales.
+
+</p>
+
+<ul class="features">
+
+<li>Visualización en tiempo real</li>
+
+<li>Alarmas</li>
+
+<li>Históricos</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/software.jpg" alt="Software">
+
+<div class="card-content">
+
+<h3>Software de Control</h3>
+
+<p>
+
+Desarrollo de aplicaciones industriales personalizadas.
+
+</p>
+
+<ul class="features">
+
+<li>Interfaces intuitivas</li>
+
+<li>Integración con PLC</li>
+
+<li>Escalable</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="images/database.jpg" alt="Base de Datos">
+
+<div class="card-content">
+
+<h3>Adquisición de Datos</h3>
+
+<p>
+
+Captura, almacenamiento y análisis de información de producción.
+
+</p>
+
+<ul class="features">
+
+<li>Reportes automáticos</li>
+
+<li>Trazabilidad</li>
+
+<li>Indicadores KPI</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================== -->
+
+<section style="background:#f1f5f9;">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Marcas con las que trabajamos
+
+</h2>
+
+<p class="section-text">
+
+Integramos equipos de fabricantes reconocidos internacionalmente para garantizar confiabilidad, disponibilidad de refacciones y soporte técnico.
+
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content" style="text-align:center;">
+<h3>Siemens</h3>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content" style="text-align:center;">
+<h3>Allen-Bradley</h3>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content" style="text-align:center;">
+<h3>Schneider Electric</h3>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content" style="text-align:center;">
+<h3>Mitsubishi Electric</h3>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content" style="text-align:center;">
+<h3>Mettler Toledo</h3>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content" style="text-align:center;">
+<h3>Rice Lake</h3>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================== -->
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+
+¿Por qué elegir nuestros productos?
+
+</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Ingeniería Especializada</h3>
+
+<p>
+
+No solo distribuimos equipos. Nuestros ingenieros analizan su proceso para seleccionar la mejor solución.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Integración Completa</h3>
+
+<p>
+
+Todos los productos pueden integrarse con PLC, HMI, SCADA y sistemas existentes.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Soporte Técnico</h3>
+
+<p>
+
+Acompañamiento durante la instalación, puesta en marcha y operación del sistema.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================== -->
+
+<section style="background:#0f172a;color:white;text-align:center;padding:80px 20px;">
+
+<div class="container">
+
+<h2>
+
+¿Necesita ayuda para seleccionar el equipo adecuado?
+
+</h2>
+
+<p style="max-width:700px;margin:20px auto;color:#cbd5e1;">
+
+Nuestro equipo puede asesorarle para elegir los productos más adecuados para su proceso industrial y asegurar una integración confiable.
+
+</p>
+
+<a href="contacto.html"
+style="display:inline-block;
+margin-top:25px;
+padding:15px 28px;
+background:#2563eb;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;">
+
+Solicitar asesoría técnica
+
+</a>
+
+</div>
+
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo a">
+        <img src="logo/logofinalmarz14_1.png" alt="Electrocom logo" />
+      </div>
+    </div>
+
+    <div class="footer-sitemap">
+      <p><strong>Mapa del sitio</strong></p>
+      <a href="index.html">Inicio</a><br />
+      <a href="servicios.html">Servicios</a><br />
+      <a href="productos.html">Productos</a><br />
+      <a href="contacto.html">Contacto</a>
+    </div>
+
+    <div class="footer-contact">
+      <p><strong>Contacto</strong></p>
+      <div class="footer-contact-item">
+        <img src="icons/mail.svg" alt="Correo" />
+        <a href="mailto:contacto@electrocom.mx">contacto@electrocom.mx</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/call.svg" alt="Teléfono" />
+        <a href="contacto.html">Contáctanos</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/location.svg" alt="Ubicación" />
+        <span>Torreón, Coahuila, México</span>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>Electrocom © 2026</div>
+    <div>Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+  function toggleMobileNav() {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+  }
+
+  hamburger.addEventListener('click', toggleMobileNav);
+  mobileLinks.forEach(link => link.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-label', 'Abrir menú');
+  }));
+</script>
+
+</body>
+
+</html>

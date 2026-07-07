@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Electrocom | Contacto</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --dark:#0f172a;
+  --muted:#64748b;
+  --light:#f1f5f9;
+  --accent:#2563eb;
+  --border:#e2e8f0;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.6;
+}
+
+.container{
+  max-width:1140px;
+  margin:auto;
+  padding:0 20px;
+}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  border-bottom:1px solid var(--border);
+  background:white;
+  z-index:10;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+}
+
+.logo a{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+}
+
+.logo img{
+  max-height:70px;
+  width:auto;
+  display:block;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--dark);
+  font-size:14px;
+}
+
+.hamburger{
+  display:none;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  width:44px;
+  height:44px;
+  padding:0;
+  align-items:center;
+  justify-content:center;
+}
+
+.hamburger span{
+  display:block;
+  width:22px;
+  height:2px;
+  background:var(--dark);
+  border-radius:999px;
+  position:relative;
+  transition:transform .3s ease, opacity .3s ease;
+}
+
+.hamburger span::before,
+.hamburger span::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:2px;
+  background:var(--dark);
+  border-radius:999px;
+  left:0;
+  transition:transform .3s ease;
+}
+
+.hamburger span::before{
+  top:-7px;
+}
+
+.hamburger span::after{
+  top:7px;
+}
+
+.hamburger.active span{
+  transform:rotate(45deg);
+}
+
+.hamburger.active span::before{
+  transform:rotate(90deg) translateX(-7px);
+}
+
+.hamburger.active span::after{
+  transform:rotate(90deg) translateX(7px);
+}
+
+.mobile-nav{
+  display:none;
+  position:absolute;
+  inset:100% 0 0;
+  background:white;
+  border-top:1px solid var(--border);
+  box-shadow:0 15px 30px rgba(15,23,42,.12);
+  z-index:9;
+}
+
+.mobile-nav.open{
+  display:block;
+}
+
+.mobile-nav-links{
+  display:flex;
+  flex-direction:column;
+}
+
+.mobile-nav-links a{
+  display:block;
+  padding:16px 20px;
+  color:var(--dark);
+  text-decoration:none;
+  border-bottom:1px solid var(--border);
+  background:white;
+}
+
+.mobile-nav-links a:last-child{
+  border-bottom:none;
+}
+
+/* HERO */
+.hero{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:90px 20px;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  max-width:700px;
+  margin:auto;
+  color:#cbd5e1;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  margin-top:60px;
+}
+
+/* FORM */
+form{
+  background:white;
+  border:1px solid var(--border);
+  padding:30px;
+  border-radius:12px;
+}
+
+form h2{
+  margin-bottom:20px;
+  font-size:24px;
+}
+
+input, textarea, select{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:14px;
+}
+
+textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+/* INFO BOX */
+.info{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.info-box{
+  background:var(--light);
+  padding:20px;
+  border-radius:10px;
+  border:1px solid var(--border);
+}
+
+.info-box h3{
+  margin-bottom:8px;
+}
+
+.info-box p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* CTA STRIP */
+.cta{
+  margin-top:60px;
+  background:var(--light);
+  padding:40px;
+  text-align:center;
+  border-radius:12px;
+}
+
+.cta h2{
+  margin-bottom:10px;
+}
+
+.cta p{
+  color:var(--muted);
+}
+
+/* FOOTER */
+footer{
+  margin-top:60px;
+  background-color:#d2d2d2;
+  padding:12px 20px 12px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:14px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr 1fr;
+  align-items:start;
+  width:100%;
+  gap:24px;
+}
+
+.footer-brand{
+  justify-self:start;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px;
+}
+
+.footer-sitemap{
+  justify-self:center;
+  text-align:left;
+}
+
+.footer-contact{
+  justify-self:end;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.footer-contact-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.footer-contact-item img{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+}
+
+.footer-grid p,
+.footer-grid a{
+  color:var(--muted);
+  text-decoration:none;
+}
+
+footer p{
+  margin-top:8px;
+}
+
+.footer-bottom{
+  display:flex;
+  justify-content:left;
+  gap:20px;
+  padding-top:12px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+@media(max-width:900px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .container.nav{
+    position:relative;
+  }
+
+  .hamburger{
+    display:flex;
+  }
+
+  .footer-grid{
+    grid-template-columns:1fr;
+    justify-items:center;
+    gap:12px;
+  }
+
+  .footer-brand,
+  .footer-sitemap,
+  .footer-contact{
+    justify-self:center;
+    text-align:center;
+    align-items:center;
+  }
+
+  .footer-contact-item{
+    justify-content:center;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <a href="index.html">
+        <img src="logo/logo_notext.png" alt="Electrocom logo" />
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <button class="hamburger" aria-label="Abrir menú" type="button">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>Hable con un ingeniero</h1>
+    <p>
+      Cuéntenos sobre su proyecto industrial.
+      Le ayudamos a diseñar la solución adecuada para su operación.
+    </p>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<section>
+  <div class="container grid">
+
+    <!-- FORM -->
+    <form action="https://formspree.io/f/your-id" method="POST">
+      <h2>Solicitar asesoría técnica</h2>
+
+      <input type="text" name="nombre" placeholder="Nombre completo" required>
+
+      <input type="text" name="empresa" placeholder="Empresa" required>
+
+      <input type="email" name="email" placeholder="Correo electrónico" required>
+
+      <input type="tel" name="telefono" placeholder="Teléfono">
+
+      <select name="servicio">
+        <option value="">Tipo de proyecto</option>
+        <option>Automatización</option>
+        <option>Control de procesos</option>
+        <option>Pesaje industrial</option>
+        <option>Instrumentación</option>
+        <option>Software industrial</option>
+        <option>Tableros de control</option>
+      </select>
+
+      <textarea name="mensaje" placeholder="Describe tu proyecto o necesidad..." required></textarea>
+
+      <button type="submit">Enviar solicitud</button>
+    </form>
+
+    <!-- INFO -->
+    <div class="info">
+
+      <div class="info-box">
+        <h3>Respuesta rápida</h3>
+        <p>Respondemos en menos de 24–48 horas con una evaluación inicial.</p>
+      </div>
+
+      <div class="info-box">
+        <h3>WhatsApp</h3>
+        <p>Atención directa para proyectos urgentes.</p>
+        <p><strong>+52 (xxx) xxx xxxx</strong></p>
+      </div>
+
+      <div class="info-box">
+        <h3>Correo</h3>
+        <p>contacto@electrocom.mx</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Ubicación</h3>
+        <p>Torreón, Coahuila, México</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>¿Tiene un proyecto industrial en mente?</h2>
+      <p>Podemos ayudarle a convertirlo en una solución real de automatización.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo a">
+        <img src="logo/logofinalmarz14_1.png" alt="Electrocom logo" />
+      </div>
+    </div>
+
+    <div class="footer-sitemap">
+      <p><strong>Mapa del sitio</strong></p>
+      <a href="index.html">Inicio</a><br />
+      <a href="servicios.html">Servicios</a><br />
+      <a href="productos.html">Productos</a><br />
+      <a href="contacto.html">Contacto</a>
+    </div>
+
+    <div class="footer-contact">
+      <p><strong>Contacto</strong></p>
+      <div class="footer-contact-item">
+        <img src="icons/mail.svg" alt="Correo" />
+        <a href="mailto:contacto@electrocom.mx">contacto@electrocom.mx</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/call.svg" alt="Teléfono" />
+        <a href="contacto.html">Contáctanos</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/location.svg" alt="Ubicación" />
+        <span>Torreón, Coahuila, México</span>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>Electrocom © 2026</div>
+    <div>Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+  function toggleMobileNav() {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+  }
+
+  hamburger.addEventListener('click', toggleMobileNav);
+  mobileLinks.forEach(link => link.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-label', 'Abrir menú');
+  }));
+</script>
+
+</body>
+</html>

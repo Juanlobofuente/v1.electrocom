@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrocom | Servicios</title>
+
+<style>
+:root{
+    --bg:#ffffff;
+    --dark:#0f172a;
+    --muted:#64748b;
+    --light:#f1f5f9;
+    --accent:#2563eb;
+    --border:#e2e8f0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--dark);
+    line-height:1.6;
+}
+
+.container{
+    max-width:1140px;
+    margin:auto;
+    padding:0 20px;
+}
+
+header{
+    position:sticky;
+    top:0;
+    border-bottom:1px solid var(--border);
+    background:white;
+    z-index:10;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 18px;
+}
+
+.logo a{
+    display:inline-flex;
+    align-items:center;
+    text-decoration:none;
+}
+
+.logo img{
+    max-height:70px;
+    width:auto;
+    display:block;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dark);
+    font-size:14px;
+}
+
+.hamburger{
+    display:none;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    width:44px;
+    height:44px;
+    padding:0;
+    align-items:center;
+    justify-content:center;
+}
+
+.hamburger span{
+    display:block;
+    width:22px;
+    height:2px;
+    background:var(--dark);
+    border-radius:999px;
+    position:relative;
+    transition:transform .3s ease, opacity .3s ease;
+}
+
+.hamburger span::before,
+.hamburger span::after{
+    content:"";
+    position:absolute;
+    width:22px;
+    height:2px;
+    background:var(--dark);
+    border-radius:999px;
+    left:0;
+    transition:transform .3s ease;
+}
+
+.hamburger span::before{
+    top:-7px;
+}
+
+.hamburger span::after{
+    top:7px;
+}
+
+.hamburger.active span{
+    transform:rotate(45deg);
+}
+
+.hamburger.active span::before{
+    transform:rotate(90deg) translateX(-7px);
+}
+
+.hamburger.active span::after{
+    transform:rotate(90deg) translateX(7px);
+}
+
+.mobile-nav{
+    display:none;
+    position:absolute;
+    inset:100% 0 0;
+    background:white;
+    border-top:1px solid var(--border);
+    box-shadow:0 15px 30px rgba(15,23,42,.12);
+    z-index:9;
+}
+
+.mobile-nav.open{
+    display:block;
+}
+
+.mobile-nav-links{
+    display:flex;
+    flex-direction:column;
+}
+
+.mobile-nav-links a{
+    display:block;
+    padding:16px 20px;
+    color:var(--dark);
+    text-decoration:none;
+    border-bottom:1px solid var(--border);
+    background:white;
+}
+
+.mobile-nav-links a:last-child{
+    border-bottom:none;
+}
+
+.hero{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:100px 0;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#cbd5e1;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 24px;
+    background:var(--accent);
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+}
+
+section{
+    padding:80px 0;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:34px;
+}
+
+.section-text{
+    text-align:center;
+    max-width:800px;
+    margin:0 auto 40px;
+    color:var(--muted);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:25px;
+    background:white;
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+.card ul{
+    margin-top:15px;
+    padding-left:18px;
+}
+
+.process{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.step{
+    text-align:center;
+    padding:25px;
+    background:var(--light);
+    border-radius:10px;
+}
+
+.industries{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.industry{
+    background:var(--light);
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+}
+
+.tech-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.tech{
+    text-align:center;
+    padding:20px;
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+.cta{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+}
+
+.cta p{
+    max-width:700px;
+    margin:20px auto;
+    color:#cbd5e1;
+}
+
+footer{
+    background-color:#d2d2d2;
+    padding:12px 20px 12px;
+    text-align:center;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+    font-size:14px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr 1fr;
+    align-items:start;
+    width:100%;
+    gap:24px;
+}
+
+.footer-brand{
+    justify-self:start;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+}
+
+.footer-sitemap{
+    justify-self:center;
+    text-align:left;
+}
+
+.footer-contact{
+    justify-self:end;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.footer-contact-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.footer-contact-item img{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+}
+
+.footer-grid p,
+.footer-grid a{
+    color:var(--muted);
+    text-decoration:none;
+}
+
+footer p{
+    margin-top:8px;
+}
+
+.footer-bottom{
+    display:flex;
+    justify-content:left;
+    gap:20px;
+    padding-top:12px;
+    color:var(--muted);
+    font-size:14px;
+}
+
+@media(max-width:900px){
+
+.grid,
+.process,
+.industries,
+.tech-grid{
+    grid-template-columns:1fr;
+}
+
+.nav-links{
+    display:none;
+}
+
+.container.nav{
+    position:relative;
+}
+
+.hamburger{
+    display:flex;
+}
+
+.footer-grid{
+    grid-template-columns:1fr;
+    justify-items:center;
+    gap:12px;
+}
+
+.footer-brand,
+.footer-sitemap,
+.footer-contact{
+    justify-self:center;
+    text-align:center;
+    align-items:center;
+}
+
+.footer-contact-item{
+    justify-content:center;
+}
+
+.footer-bottom{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:36px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <a href="index.html">
+        <img src="logo/logo_notext.png" alt="Electrocom logo" />
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <button class="hamburger" aria-label="Abrir menú" type="button">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Servicios para Optimizar la Producción Industrial</h1>
+
+    <p>
+      Diseñamos e integramos sistemas de automatización,
+      control y pesaje que mejoran la eficiencia,
+      precisión y confiabilidad de los procesos industriales.
+    </p>
+
+    <a href="contacto.html" class="btn">
+      Solicitar asesoría técnica
+    </a>
+  </div>
+</section>
+</a>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<h2>Ingeniería enfocada en resultados</h2>
+
+<p class="section-text">
+En Electrocom desarrollamos soluciones industriales que ayudan
+a reducir tiempos de paro, mejorar la calidad de producción
+y aumentar la eficiencia operativa.
+Trabajamos desde el análisis inicial hasta la puesta en marcha,
+integrando hardware, software y control industrial en una sola solución.
+</p>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+<h2>Nuestros Servicios</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Automatización Industrial</h3>
+<p>
+Implementación de sistemas PLC, HMI y control de maquinaria.
+</p>
+
+<ul>
+<li>Mayor productividad</li>
+<li>Menor intervención manual</li>
+<li>Mayor confiabilidad</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Control de Procesos</h3>
+<p>
+Monitoreo y regulación de variables críticas.
+</p>
+
+<ul>
+<li>Procesos estables</li>
+<li>Mejor calidad</li>
+<li>Mayor eficiencia</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Sistemas de Pesaje</h3>
+<p>
+Pesaje, dosificación y formulación industrial.
+</p>
+
+<ul>
+<li>Menor desperdicio</li>
+<li>Mayor precisión</li>
+<li>Trazabilidad</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Instrumentación Industrial</h3>
+<p>
+Integración de sensores y sistemas de medición.
+</p>
+
+<ul>
+<li>Datos en tiempo real</li>
+<li>Monitoreo continuo</li>
+<li>Mayor control</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Software Industrial</h3>
+<p>
+SCADA, monitoreo y adquisición de datos.
+</p>
+
+<ul>
+<li>Visualización de procesos</li>
+<li>Reportes</li>
+<li>Análisis de información</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Tableros de Control</h3>
+<p>
+Diseño y fabricación de tableros eléctricos industriales.
+</p>
+
+<ul>
+<li>Seguridad</li>
+<li>Integración</li>
+<li>Confiabilidad</li>
+</ul>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+
+<div class="container">
+
+<h2>Cómo Trabajamos</h2>
+
+<div class="process">
+
+<div class="step">
+<h3>1. Diagnóstico</h3>
+<p>
+Analizamos las necesidades y objetivos del proceso.
+</p>
+</div>
+
+<div class="step">
+<h3>2. Ingeniería</h3>
+<p>
+Diseñamos la solución técnica adecuada.
+</p>
+</div>
+
+<div class="step">
+<h3>3. Implementación</h3>
+<p>
+Instalamos e integramos los sistemas.
+</p>
+</div>
+
+<div class="step">
+<h3>4. Puesta en Marcha</h3>
+<p>
+Validamos y optimizamos el desempeño.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2>Industrias que Atendemos</h2>
+
+<div class="industries">
+
+<div class="industry">Manufactura</div>
+<div class="industry">Alimentos y Bebidas</div>
+<div class="industry">Automotriz</div>
+<div class="industry">Agroindustria</div>
+<div class="industry">Química</div>
+<div class="industry">Maquiladoras</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2>Tecnologías</h2>
+
+<div class="tech-grid">
+
+<div class="tech">Siemens</div>
+<div class="tech">Allen Bradley</div>
+<div class="tech">Schneider Electric</div>
+<div class="tech">Mitsubishi</div>
+
+<div class="tech">Ignition</div>
+<div class="tech">Wonderware</div>
+<div class="tech">Mettler Toledo</div>
+<div class="tech">Weigh-Tronix</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="cta">
+
+<div class="container">
+
+<h2>¿Tiene un proyecto en desarrollo?</h2>
+
+<p>
+Nuestro equipo puede ayudarle a evaluar,
+diseñar e implementar la solución adecuada
+para su operación.
+</p>
+
+<a href="contacto.html" class="btn">
+Solicitar asesoría técnica
+</a>
+
+</div>
+
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo a">
+        <img src="logo/logofinalmarz14_1.png" alt="Electrocom logo" />
+      </div>
+    </div>
+
+    <div class="footer-sitemap">
+      <p><strong>Mapa del sitio</strong></p>
+      <a href="index.html">Inicio</a><br />
+      <a href="servicios.html">Servicios</a><br />
+      <a href="productos.html">Productos</a><br />
+      <a href="contacto.html">Contacto</a>
+    </div>
+
+    <div class="footer-contact">
+      <p><strong>Contacto</strong></p>
+      <div class="footer-contact-item">
+        <img src="icons/mail.svg" alt="Correo" />
+        <a href="mailto:contacto@electrocom.mx">contacto@electrocom.mx</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/call.svg" alt="Teléfono" />
+        <a href="contacto.html">Contáctanos</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/location.svg" alt="Ubicación" />
+        <span>Torreón, Coahuila, México</span>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>Electrocom © 2026</div>
+    <div>Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+  function toggleMobileNav() {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+  }
+
+  hamburger.addEventListener('click', toggleMobileNav);
+  mobileLinks.forEach(link => link.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    hamburger.classList.remove('active');
+    hamburger.setAttribute('aria-label', 'Abrir menú');
+  }));
+</script>
+</body>
+</html>

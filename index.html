@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Electrocom</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --dark:#0f172a;
+  --muted:#64748b;
+  --light:#f1f5f9;
+  --accent:#2563eb;
+  --border:#e2e8f0;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--dark);
+  line-height:1.6;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1140px;
+  margin:auto;
+  padding:0 20px;
+}
+
+/* NAV */
+header{
+  position:sticky;
+  top:0;
+  background:white;
+  border-bottom:1px solid var(--border);
+  z-index:10;
+}
+
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+}
+
+.logo a{
+  display:inline-flex;
+  align-items:center;
+  text-decoration:none;
+}
+
+.logo img{
+  max-height:70px;
+  width:auto;
+  display:block;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--dark);
+  font-size:14px;
+}
+
+.hamburger{
+  display:none;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  width:44px;
+  height:44px;
+  padding:0;
+  align-items:center;
+  justify-content:center;
+}
+
+.hamburger span{
+  display:block;
+  width:22px;
+  height:2px;
+  background:var(--dark);
+  border-radius:999px;
+  position:relative;
+  transition:transform .3s ease, opacity .3s ease;
+}
+
+.hamburger span::before,
+.hamburger span::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:2px;
+  background:var(--dark);
+  border-radius:999px;
+  left:0;
+  transition:transform .3s ease;
+}
+
+.hamburger span::before{
+  top:-7px;
+}
+
+.hamburger span::after{
+  top:7px;
+}
+
+.hamburger.active span{
+  transform:rotate(45deg);
+}
+
+.hamburger.active span::before{
+  transform:rotate(90deg) translateX(-7px);
+}
+
+.hamburger.active span::after{
+  transform:rotate(90deg) translateX(7px);
+}
+
+.mobile-nav{
+  display:none;
+  position:absolute;
+  inset:100% 0 0;
+  background:white;
+  border-top:1px solid var(--border);
+  box-shadow:0 15px 30px rgba(15,23,42,.12);
+  z-index:9;
+}
+
+.mobile-nav.open{
+  display:block;
+}
+
+.mobile-nav-links{
+  display:flex;
+  flex-direction:column;
+}
+
+.mobile-nav-links a{
+  display:block;
+  padding:16px 20px;
+  color:var(--dark);
+  text-decoration:none;
+  border-bottom:1px solid var(--border);
+  background:white;
+}
+
+.mobile-nav-links a:last-child{
+  border-bottom:none;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  padding:0;
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('images/hero.jpg') center/cover no-repeat;
+  filter:brightness(0.55);
+  z-index:0;
+}
+
+.hero .hero-overlay{
+  position:relative;
+  z-index:1;
+  padding:100px 20px 80px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero .hero-banner{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+  color:white;
+  border-radius:999px;
+  padding:10px 20px;
+  text-transform:uppercase;
+  font-size:13px;
+  letter-spacing:1px;
+  margin:0 auto 24px;
+  backdrop-filter:blur(10px);
+}
+
+.hero h1{
+  font-size:52px;
+  line-height:1.1;
+  margin:0 auto 20px;
+  max-width:700px;
+  text-align:center;
+}
+
+.hero p{
+  max-width:700px;
+  margin:0 auto;
+  color:rgba(255,255,255,.9);
+  font-size:18px;
+  text-align:center;
+}
+
+.buttons{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:14px 22px;
+  border-radius:30px;
+  font-weight:600;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.primary{
+  background:var(--accent);
+  color:white;
+}
+
+.secondary{
+  background:rgba(255,255,255,.12);
+  color:white;
+  border:1px solid rgba(255,255,255,.45);
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:18px;
+}
+
+.industry-subtitle{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.industry-description{
+  max-width:700px;
+  margin-bottom:35px;
+  color:var(--muted);
+  font-size:16px;
+}
+
+.industry-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.industry{
+  background:var(--light);
+  padding:20px;
+  text-align:center;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+.industry img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.industry h3{
+  margin:0;
+  font-size:18px;
+}
+
+/* TRUST */
+.trust{
+  background:var(--light);
+  padding:50px 0;
+}
+
+.trust-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  text-align:center;
+  gap:20px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* SECTION */
+section{
+  padding:80px 0;
+}
+
+h2{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:40px;
+}
+
+/* SERVICES */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card{
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:10px;
+  background:white;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+/* INDUSTRIES */
+.industry-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.industry{
+  background:var(--light);
+  padding:20px;
+  text-align:center;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+.industry img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:10px;
+}
+
+.industry-subtitle{
+  font-size:24px;
+  margin-top:0;
+  margin-bottom:10px;
+}
+  
+.industry-description{
+  max-width:700px;
+  margin-bottom:35px;
+  color:var(--muted);
+  font-size:16px;
+}
+
+.clients{
+  padding:60px 0;
+  background:var(--light);
+}
+
+.clients h2{
+  margin-bottom:30px;
+}
+
+.clients-carousel{
+  position:relative;
+  overflow:hidden;
+}
+
+.clients-track{
+  display:flex;
+  gap:20px;
+  transition:transform 0.35s ease;
+}
+
+.client-logo{
+  flex:0 0 180px;
+  height:110px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:white;
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+}
+
+.client-logo img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  filter:grayscale(1);
+  opacity:.85;
+}
+
+.clients-controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:22px;
+}
+
+.clients-controls button{
+  border:none;
+  background:#fff;
+  color:var(--dark);
+  border:1px solid var(--border);
+  border-radius:999px;
+  width:44px;
+  height:44px;
+  cursor:pointer;
+  transition:transform .2s ease, background .2s ease;
+}
+
+.clients-controls button:hover{
+  transform:scale(1.05);
+  background:#f8fafc;
+}
+
+.clients-controls button:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+/* CTA */
+.cta{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:80px 20px;
+}
+
+.cta p{
+  color:#cbd5e1;
+  max-width:600px;
+  margin:20px auto;
+}
+
+/* FOOTER */
+footer{
+  background-color: #d2d2d2;
+  margin:0;
+  padding:12px 20px 12px;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  font-size:14px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr 1fr;
+  align-items:start;
+  width:100%;
+  gap:24px;
+}
+
+.footer-brand{
+  justify-self:start;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+}
+
+.footer-sitemap{
+  justify-self:center;
+  text-align:left;
+}
+
+.footer-contact{
+  justify-self:end;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.footer-contact-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.footer-contact-item img{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+}
+
+.footer-grid p,
+.footer-grid a{
+  color:var(--muted);
+  text-decoration:none;
+}
+
+footer p{
+  margin-top:8px;
+}
+
+.footer-bottom{
+  display:flex;
+  justify-content:left;
+  gap:20px;
+  padding-top:12px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero h1{font-size:38px;}
+  .grid{grid-template-columns:1fr;}
+  .industry-grid{grid-template-columns:1fr;}
+  .trust-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .container.nav{position:relative;}
+  .footer-grid{
+    grid-template-columns:1fr;
+    justify-items:center;
+    gap:12px;
+  }
+  .footer-brand,
+  .footer-sitemap,
+  .footer-contact{
+    justify-self:center;
+    text-align:center;
+    align-items:center;
+  }
+  .footer-contact-item{
+    justify-content:center;
+  }
+  .footer-bottom{flex-direction:column; text-align:center;}
+  .logo img{height: 58px;}
+  .industry-banner{
+    grid-template-columns:1fr;
+  }
+  .industry-banner img{
+    height:180px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <a href="index.html">
+        <img src="logo/logo_notext.png" alt="Electrocom logo" />
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+    <button class="hamburger" aria-label="Abrir menú" type="button">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-overlay">
+    <div class="hero-banner">Automatización industrial y control de procesos</div>
+    <h1>Optimice la eficiencia de su planta industrial</h1>
+    <p>
+      Soluciones en automatización, control de procesos, instrumentación y sistemas de pesaje de alta precisión para la industria manufacturera del norte de México.
+    </p>
+
+    <div class="buttons">
+      <a href="contacto.html" class="btn primary">Solicitar asesoría</a>
+      <a href="#" class="btn secondary">Ver soluciones</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="container trust-grid">
+    <div>20+ años de experiencia</div>
+    <div>Proyectos llave en mano</div>
+    <div>PLC + Software + Campo</div>
+    <div>Norte de México</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section>
+  <div class="container">
+    <h2>Ingeniería para su producción</h2>
+
+    <div class="grid">
+      <div class="card">
+        <img src="images/automatizacionlogo.jpg" alt="Automatización" />
+        <h3>Automatización</h3>
+        <p>Control de procesos industriales mediante PLC, HMI y sistemas integrados.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/instrumentacion-control.jpg" alt="Control de Procesos" />
+        <h3>Control de Procesos</h3>
+        <p>Monitoreo en tiempo real para mejorar estabilidad y eficiencia productiva.</p>
+      </div>
+
+      <div class="card">
+        <img src="images/modulos-celdas-de-carga_1.jpg" alt="Pesaje Industrial" />
+        <h3>Pesaje Industrial</h3>
+        <p>Sistemas de alta precisión para dosificación, mezcla y formulación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="container">
+    <h2>Industrias</h2>
+
+    <h3 class="industry-subtitle">Industriales</h3>
+    <p class="industry-description">Proyectos integrales para la industria manufacturera que mejoran calidad, eficiencia y seguridad.</p>
+
+    <div class="industry-grid">
+      <div class="industry">
+        <img src="images/equipo-de-proceso.jpg" alt="Alimentos" />
+        <h3>Alimentos</h3>
+      </div>
+      <div class="industry">
+        <img src="images/tecnico-universitario-en-automatizacion-y-control.jpg" alt="Manufactura" />
+        <h3>Manufactura</h3>
+      </div>
+      <div class="industry">
+        <img src="images/instrumentacion-control.jpg" alt="Automotriz" />
+        <h3>Automotriz</h3>
+      </div>
+      <div class="industry">
+        <img src="images/modulos-celdas-de-carga_1.jpg" alt="Química" />
+        <h3>Química</h3>
+      </div>
+      <div class="industry">
+        <img src="images/automatizacionlogo.jpg" alt="Maquiladoras" />
+        <h3>Maquiladoras</h3>
+      </div>
+      <div class="industry">
+        <img src="images/Equipo-de-proceso.jpg" alt="Agroindustria" />
+        <h3>Agroindustria</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" id="clients">
+  <div class="container">
+    <h2>Clientes que confían en nosotros</h2>
+    <div class="clients-carousel">
+      <div class="clients-track">
+        <div class="client-logo"><img src="clients/alfa-gama-logo_3.jpeg" alt="Alfa Gama"/></div>
+        <div class="client-logo"><img src="clients/bachoco_3.jpeg" alt="Bachoco"/></div>
+        <div class="client-logo"><img src="clients/caterpillar_1.jpeg" alt="Caterpillar"/></div>
+        <div class="client-logo"><img src="clients/gruma_2.jpeg" alt="Gruma"/></div>
+        <div class="client-logo"><img src="clients/lala_4.jpeg" alt="Lala"/></div>
+        <div class="client-logo"><img src="clients/logo_nutrilag_1.png" alt="Nutrilag"/></div>
+        <div class="client-logo"><img src="clients/maderoequipos_1.jpeg" alt="Madero Equipos"/></div>
+        <div class="client-logo"><img src="clients/molinera.jpeg" alt="Molinera"/></div>
+        <div class="client-logo"><img src="clients/montana-atp.png" alt="Montaña ATP"/></div>
+        <div class="client-logo"><img src="clients/nuplen_4.jpeg" alt="Nuplen"/></div>
+        <div class="client-logo"><img src="clients/penoles_1.jpeg" alt="Peñoles"/></div>
+        <div class="client-logo"><img src="clients/simon-bolivar_2.jpeg" alt="Simón Bolívar"/></div>
+        <div class="client-logo"><img src="clients/sumitomo.jpeg" alt="Sumitomo"/></div>
+        <div class="client-logo"><img src="clients/tyson_4.jpeg" alt="Tyson"/></div>
+      </div>
+    </div>
+    <div class="clients-controls">
+      <button class="client-prev" aria-label="Anterior">‹</button>
+      <button class="client-next" aria-label="Siguiente">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <h2>Optimice su sistema de producción</h2>
+    <p>Hable con un ingeniero especializado y reciba una evaluación técnica de su proceso industrial.</p>
+    <a href="contacto.html" class="btn primary">Solicitar asesoría técnica</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="logo a">
+        <img src="logo/logofinalmarz14_1.png" alt="Electrocom logo" />
+      </div>
+    </div>
+
+    <div class="footer-sitemap">
+      <p><strong>Mapa del sitio</strong></p>
+      <a href="index.html">Inicio</a><br />
+      <a href="servicios.html">Servicios</a><br />
+      <a href="productos.html">Productos</a><br />
+      <a href="contacto.html">Contacto</a>
+    </div>
+
+    <div class="footer-contact">
+      <p><strong>Contacto</strong></p>
+      <div class="footer-contact-item">
+        <img src="icons/mail.svg" alt="Correo" />
+        <a href="mailto:contacto@electrocom.mx">contacto@electrocom.mx</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/call.svg" alt="Teléfono" />
+        <a href="contacto.html">Contáctanos</a>
+      </div>
+      <div class="footer-contact-item">
+        <img src="icons/location.svg" alt="Ubicación" />
+        <span>Torreón, Coahuila, México</span>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <div>Electrocom © 2026</div>
+    <div>Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  const track = document.querySelector('.clients-track');
+  const prevButton = document.querySelector('.client-prev');
+  const nextButton = document.querySelector('.client-next');
+  const cards = document.querySelectorAll('.client-logo');
+  const hamburger = document.querySelector('.hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+  let currentIndex = 0;
+
+  function updateCarousel() {
+    const cardWidth = cards[0]?.offsetWidth + 20 || 200;
+    const containerWidth = track.parentElement.offsetWidth;
+    const visibleCount = Math.floor(containerWidth / cardWidth) || 1;
+    const maxIndex = Math.max(0, cards.length - visibleCount);
+    currentIndex = Math.min(Math.max(0, currentIndex), maxIndex);
+    track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+    prevButton.disabled = currentIndex === 0;
+    nextButton.disabled = currentIndex >= maxIndex;
+  }
+
+  nextButton.addEventListener('click', () => {
+    currentIndex += 1;
+    updateCarousel();
+  });
+
+  prevButton.addEventListener('click', () => {
+    currentIndex -= 1;
+    updateCarousel();
+  });
+
+  window.addEventListener('resize', updateCarousel);
+  window.addEventListener('load', updateCarousel);
+
+  function toggleMobileNav() {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('active', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+  }
+
+  hamburger.addEventListener('click', toggleMobileNav);
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-label', 'Abrir menú');
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && mobileNav.classList.contains('open')) {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-label', 'Abrir menú');
+    }
+  });
+</script>
+
+</body>
+</html>
